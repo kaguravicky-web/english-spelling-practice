@@ -818,6 +818,387 @@ export const defaultSpellingLists: SpellingList[] = [
         antonyms: ["ignored me", "said nothing", "was ungrateful"]
       }
     ]
+  },
+  {
+    id: "little-red-dot-1",
+    week: "Little Red Dot 1",
+    date: "Home practice",
+    language: "en",
+    isPreloaded: true,
+    items: [
+      {
+        id: 1,
+        word: "kick off",
+        text: "The game will kick off at 9 o'clock.",
+        definition: "To start something, such as a game or a meeting. (开始；开球)",
+        synonyms: ["begin", "start", "get going"],
+        antonyms: ["finish", "end", "wrap up"]
+      },
+      {
+        id: 2,
+        word: "source",
+        text: "The library is a good source of information.",
+        definition: "The place, person or thing you get something from. (来源)",
+        synonyms: ["origin", "supply", "provider"],
+        antonyms: []
+      },
+      {
+        id: 3,
+        word: "scheduled",
+        text: "Our scheduled golf lesson starts at 8 a.m.",
+        definition: "Planned to happen at a certain time. (已安排的)",
+        synonyms: ["planned", "arranged", "fixed"],
+        antonyms: ["unplanned", "unexpected", "cancelled"]
+      },
+      {
+        id: 4,
+        word: "criminals",
+        text: "The police caught the two criminals.",
+        definition: "People who break the law. (罪犯)",
+        synonyms: ["lawbreakers", "offenders", "wrongdoers"],
+        antonyms: ["law-abiding citizens", "innocent people"]
+      },
+      {
+        id: 5,
+        word: "crimes",
+        text: "Stealing and cheating are crimes.",
+        definition: "Actions that are against the law. (罪行)",
+        synonyms: ["offences", "wrongdoings", "illegal acts"],
+        antonyms: ["good deeds", "lawful acts"]
+      },
+      {
+        id: 6,
+        word: "community",
+        text: "Our community has a big park.",
+        definition: "A group of people who live in the same area. (社区)",
+        synonyms: ["neighbourhood", "society", "residents"],
+        antonyms: []
+      },
+      {
+        id: 7,
+        word: "sympathy",
+        text: "I felt sympathy for him when he lost, because he tried his best.",
+        definition: "Feeling sorry for someone who is sad or having a hard time. (同情)",
+        synonyms: ["compassion", "pity", "understanding"],
+        antonyms: ["indifference", "coldness"]
+      },
+      {
+        id: 8,
+        word: "memorable",
+        text: "It was a memorable day — I won my first golf game.",
+        definition: "So special that you will remember it for a long time. (难忘的)",
+        synonyms: ["unforgettable", "special", "remarkable"],
+        antonyms: ["forgettable", "ordinary", "dull"]
+      },
+      {
+        id: 9,
+        word: "approved",
+        text: "The teacher approved my plan.",
+        definition: "Said yes to something; gave permission. (批准的)",
+        synonyms: ["agreed to", "allowed", "accepted"],
+        antonyms: ["rejected", "refused", "turned down"]
+      }
+    ]
+  },
+  {
+    id: "little-red-dot-2",
+    week: "Little Red Dot 2",
+    date: "Home practice",
+    language: "en",
+    isPreloaded: true,
+    items: [
+      {
+        id: 1,
+        word: "awkward",
+        text: "It was awkward when I forgot his name.",
+        definition: "Uncomfortable or embarrassing. (尴尬的)",
+        synonyms: ["embarrassing", "uncomfortable", "clumsy"],
+        antonyms: ["comfortable", "relaxed", "smooth"]
+      },
+      {
+        id: 2,
+        word: "sufficient",
+        text: "Do we have sufficient time to finish the game?",
+        definition: "Enough for what you need. (足够的)",
+        synonyms: ["enough", "adequate", "plenty"],
+        antonyms: ["insufficient", "not enough", "lacking"]
+      },
+      {
+        id: 3,
+        word: "infringe",
+        text: "Don't infringe the rules — play fair.",
+        definition: "To break a rule or a law. (侵犯；违反)",
+        synonyms: ["break", "violate", "go against"],
+        antonyms: ["obey", "follow", "respect"]
+      },
+      {
+        id: 4,
+        word: "foster",
+        text: "Parents foster good habits in children.",
+        definition: "To help something grow or develop. (培养；促进)",
+        synonyms: ["encourage", "develop", "nurture"],
+        antonyms: ["discourage", "hinder", "stop"]
+      },
+      {
+        id: 5,
+        word: "academic",
+        text: "Maths and English are academic subjects.",
+        definition: "To do with school learning and studying. (学习的；学术的)",
+        synonyms: ["educational", "scholarly", "school-related"],
+        antonyms: ["non-academic", "practical"]
+      },
+      {
+        id: 6,
+        word: "criticise",
+        text: "The coach did not criticise me; he helped me do better.",
+        definition: "To say what is wrong with someone or something. (批评)",
+        synonyms: ["find fault with", "blame", "scold"],
+        antonyms: ["praise", "compliment", "encourage"]
+      },
+      {
+        id: 7,
+        word: "reprimand",
+        text: "The teacher had to reprimand the boy for shouting in class.",
+        definition: "To tell someone off sternly for doing something wrong. (训斥)",
+        synonyms: ["scold", "tell off", "rebuke"],
+        antonyms: ["praise", "reward", "commend"]
+      },
+      {
+        id: 8,
+        word: "practice",
+        text: "Golf practice takes time.",
+        definition: "Noun: doing something again and again to get better. (练习，名词)",
+        synonyms: ["training", "exercise", "drills"],
+        antonyms: []
+      },
+      {
+        id: 9,
+        word: "practise",
+        text: "You need to practise putting every day.",
+        definition: "Verb: to do something again and again to get better. (练习，动词)",
+        synonyms: ["rehearse", "train", "work on"],
+        antonyms: ["neglect", "give up"]
+      }
+    ]
+  },
+  {
+    id: "little-red-dot-3",
+    week: "Little Red Dot 3",
+    date: "Home practice",
+    language: "en",
+    isPreloaded: true,
+    items: [
+      {
+        id: 1,
+        word: "deforestation",
+        text: "Deforestation hurts animals because they lose their homes.",
+        definition: "Cutting down large areas of forest. (森林砍伐)",
+        synonyms: ["clearing of forests", "logging", "tree felling"],
+        antonyms: ["reforestation", "tree planting"]
+      },
+      {
+        id: 2,
+        word: "climate",
+        text: "Singapore has a hot and wet climate.",
+        definition: "The usual weather of a place over many years. (气候)",
+        synonyms: ["usual weather", "weather pattern"],
+        antonyms: []
+      },
+      {
+        id: 3,
+        word: "temperature",
+        text: "The temperature today is 30 degrees.",
+        definition: "How hot or cold something is. (温度)",
+        synonyms: [],
+        antonyms: []
+      },
+      {
+        id: 4,
+        word: "Semakau Landfill",
+        text: "Semakau Landfill is Singapore's only landfill, built on an island in the sea.",
+        definition: "Singapore's only landfill, on an island south of the main island. (实马高垃圾埋置场)",
+        synonyms: [],
+        antonyms: []
+      },
+      {
+        id: 5,
+        word: "landfill",
+        text: "After the rubbish is burnt, the ash goes to the landfill.",
+        definition: "A place where rubbish or ash is buried in the ground. (垃圾填埋场)",
+        synonyms: ["rubbish dump", "dumping ground", "tip"],
+        antonyms: []
+      },
+      {
+        id: 6,
+        word: "carbon dioxide",
+        text: "Plants take in carbon dioxide and give out oxygen.",
+        definition: "A gas that people and animals breathe out and plants take in. (二氧化碳)",
+        synonyms: [],
+        antonyms: []
+      },
+      {
+        id: 7,
+        word: "environment",
+        text: "We must keep our environment clean.",
+        definition: "The natural world around us: land, air, water, plants and animals. (环境)",
+        synonyms: ["surroundings", "nature", "natural world"],
+        antonyms: []
+      },
+      {
+        id: 8,
+        word: "culinary",
+        text: "My mum's culinary skills are very good — her food is delicious.",
+        definition: "To do with cooking. (烹饪的)",
+        synonyms: ["cooking", "kitchen", "food-making"],
+        antonyms: []
+      }
+    ]
+  },
+  {
+    id: "little-red-dot-4",
+    week: "Little Red Dot 4",
+    date: "Home practice",
+    language: "en",
+    isPreloaded: true,
+    items: [
+      {
+        id: 1,
+        word: "photosynthesis",
+        text: "Photosynthesis is how plants make food from sunlight.",
+        definition: "The way green plants use sunlight to make their own food. (光合作用)",
+        synonyms: [],
+        antonyms: []
+      },
+      {
+        id: 2,
+        word: "diverse",
+        text: "Singapore has diverse food from many places.",
+        definition: "Made up of many different kinds. (多样的)",
+        synonyms: ["varied", "different", "mixed"],
+        antonyms: ["similar", "uniform", "the same"]
+      },
+      {
+        id: 3,
+        word: "indispensable",
+        text: "Water is indispensable for life.",
+        definition: "So important that you cannot do without it. (必不可少的)",
+        synonyms: ["essential", "necessary", "vital"],
+        antonyms: ["unnecessary", "optional", "useless"]
+      },
+      {
+        id: 4,
+        word: "microplastics",
+        text: "Microplastics are tiny pieces of plastic in the sea.",
+        definition: "Tiny pieces of plastic, smaller than 5 mm. (微塑料)",
+        synonyms: ["tiny plastic bits", "plastic particles"],
+        antonyms: []
+      },
+      {
+        id: 5,
+        word: "decomposing",
+        text: "Leaves decomposing in the soil help plants grow.",
+        definition: "Slowly breaking down and rotting. (正在分解；腐烂)",
+        synonyms: ["rotting", "breaking down", "decaying"],
+        antonyms: ["fresh", "preserved"]
+      },
+      {
+        id: 6,
+        word: "biodegradable",
+        text: "This bag is biodegradable — it breaks down in nature.",
+        definition: "Able to break down naturally in soil or water. (可生物降解的)",
+        synonyms: ["breaks down naturally", "eco-friendly", "compostable"],
+        antonyms: ["non-biodegradable", "permanent"]
+      },
+      {
+        id: 7,
+        word: "pervasiveness",
+        text: "The pervasiveness of plastic means it is found even in the deep sea.",
+        definition: "Being spread everywhere. (普遍存在)",
+        synonyms: ["widespread presence", "commonness", "spread"],
+        antonyms: ["rarity", "scarcity"]
+      },
+      {
+        id: 8,
+        word: "omnipresent",
+        text: "Mobile phones are omnipresent — you see them everywhere you go.",
+        definition: "Seeming to be everywhere at the same time. (无处不在的)",
+        synonyms: ["everywhere", "ever-present", "universal"],
+        antonyms: ["rare", "absent", "scarce"]
+      }
+    ]
+  },
+  {
+    id: "little-red-dot-5",
+    week: "Little Red Dot 5",
+    date: "Home practice",
+    language: "en",
+    isPreloaded: true,
+    items: [
+      {
+        id: 1,
+        word: "ingredient",
+        text: "Sugar is an ingredient in this cake.",
+        definition: "One of the things that go into a mixture, such as food. (成分；原料)",
+        synonyms: ["component", "element", "part"],
+        antonyms: []
+      },
+      {
+        id: 2,
+        word: "make-or-break",
+        text: "The last hole was make-or-break for the game.",
+        definition: "Deciding whether something will succeed or fail. (决定成败的)",
+        synonyms: ["deciding", "crucial", "all-important"],
+        antonyms: ["unimportant", "minor"]
+      },
+      {
+        id: 3,
+        word: "amateur",
+        text: "He is an amateur golfer, not a professional.",
+        definition: "Someone who does something for fun, not as a job. (业余的)",
+        synonyms: ["non-professional", "hobbyist", "beginner"],
+        antonyms: ["professional", "expert"]
+      },
+      {
+        id: 4,
+        word: "versatile",
+        text: "She is versatile — she can sing, draw and play golf.",
+        definition: "Able to do many different things well. (多才多艺的)",
+        synonyms: ["all-round", "multi-talented", "flexible"],
+        antonyms: ["limited", "one-sided"]
+      },
+      {
+        id: 5,
+        word: "controversial",
+        text: "Some rules are controversial — people disagree about them.",
+        definition: "Causing people to argue and disagree. (有争议的)",
+        synonyms: ["debatable", "disputed", "arguable"],
+        antonyms: ["accepted", "agreed", "uncontroversial"]
+      },
+      {
+        id: 6,
+        word: "lionise",
+        text: "Many fans lionise the golf champion.",
+        definition: "To treat someone as a hero or a celebrity. (推崇；捧为名人)",
+        synonyms: ["celebrate", "admire", "idolise"],
+        antonyms: ["look down on", "ignore", "criticise"]
+      },
+      {
+        id: 7,
+        word: "painstakingly",
+        text: "He painstakingly cleaned his golf clubs one by one.",
+        definition: "Very carefully, paying attention to every detail. (费尽心思地)",
+        synonyms: ["carefully", "thoroughly", "patiently"],
+        antonyms: ["carelessly", "hastily", "sloppily"]
+      },
+      {
+        id: 8,
+        word: "elusive",
+        text: "A hole-in-one is elusive — it is very hard to get.",
+        definition: "Hard to find, catch or achieve. (难以捉摸的；难以得到的)",
+        synonyms: ["hard to get", "hard to catch", "slippery"],
+        antonyms: ["easy to get", "within reach"]
+      }
+    ]
   }
 ];
 
