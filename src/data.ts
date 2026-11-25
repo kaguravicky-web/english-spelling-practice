@@ -1199,6 +1199,152 @@ export const defaultSpellingLists: SpellingList[] = [
         antonyms: ["easy to get", "within reach"]
       }
     ]
+  },
+  {
+    id: "little-red-dot-6",
+    week: "Little Red Dot 6",
+    date: "Home practice",
+    language: "en",
+    isPreloaded: true,
+    items: [
+      {
+        id: 1,
+        word: "prevail",
+        text: "We hope that peace will prevail in the world.",
+        definition: "To win, or to be the one that lasts in the end. (获胜；占上风)",
+        synonyms: ["win", "triumph", "succeed"],
+        antonyms: ["lose", "fail"]
+      },
+      {
+        id: 2,
+        word: "cornerstone",
+        text: "Trust is the cornerstone of a good friendship.",
+        definition: "The most important part that everything else is built on. (基石)",
+        synonyms: ["foundation", "base", "basis"],
+        antonyms: []
+      },
+      {
+        id: 3,
+        word: "religion",
+        text: "In Singapore, people of every religion live together in peace.",
+        definition: "A belief in a god or gods, and the ways people pray and worship. (宗教)",
+        synonyms: ["faith", "belief"],
+        antonyms: []
+      },
+      {
+        id: 4,
+        word: "signalled",
+        text: "The referee blew his whistle and signalled the end of the game.",
+        definition: "Showed or told something with a sign or an action. (示意；表明)",
+        synonyms: ["showed", "indicated", "gave a sign"],
+        antonyms: []
+      },
+      {
+        id: 5,
+        word: "democratic",
+        text: "In a democratic country, the people vote to choose their leaders.",
+        definition: "Where the people vote to choose their leaders. (民主的)",
+        synonyms: ["elected by the people", "self-governing"],
+        antonyms: ["ruled by one person", "undemocratic"]
+      },
+      {
+        id: 6,
+        word: "justice",
+        text: "The judge wants justice, so she listens to both sides before she decides.",
+        definition: "Fair treatment for everyone, following the law. (公正；正义)",
+        synonyms: ["fairness", "rightness"],
+        antonyms: ["unfairness", "injustice"]
+      },
+      {
+        id: 7,
+        word: "threats",
+        text: "Strong winds and floods are threats to the farmers' crops.",
+        definition: "Things or people that may cause danger or harm. (威胁)",
+        synonyms: ["dangers", "risks"],
+        antonyms: ["safety", "protection"]
+      },
+      {
+        id: 8,
+        word: "multiracial",
+        text: "Singapore is a multiracial country: Chinese, Malays, Indians and others live together.",
+        definition: "Made up of people of many different races. (多种族的)",
+        synonyms: ["of many races", "mixed"],
+        antonyms: ["single-race"]
+      }
+    ]
+  },
+  {
+    id: "little-red-dot-7",
+    week: "Little Red Dot 7",
+    date: "Home practice",
+    language: "en",
+    isPreloaded: true,
+    items: [
+      {
+        id: 1,
+        word: "wholeheartedly",
+        text: "I agree wholeheartedly. It is a great idea!",
+        definition: "With all your heart; fully and sincerely. (全心全意地)",
+        synonyms: ["fully", "with all your heart", "completely"],
+        antonyms: ["half-heartedly"]
+      },
+      {
+        id: 2,
+        word: "resilience",
+        text: "After losing the match, he showed resilience and practised even harder.",
+        definition: "Being able to bounce back after something hard or bad happens. (韧性；抗逆力)",
+        synonyms: ["toughness", "bouncing back", "strength"],
+        antonyms: ["giving up", "weakness"]
+      },
+      {
+        id: 3,
+        word: "society",
+        text: "Everyone in society should help one another.",
+        definition: "All the people living together in a country or community. (社会)",
+        synonyms: ["community", "the public", "people"],
+        antonyms: []
+      },
+      {
+        id: 4,
+        word: "communist",
+        text: "Long ago, Singapore had to face communist threats.",
+        definition: "To do with communism, a system where the government owns and controls everything. (共产主义的)",
+        synonyms: [],
+        antonyms: []
+      },
+      {
+        id: 5,
+        word: "unrest",
+        text: "There was unrest in the streets, and people were scared to go out.",
+        definition: "A time when people are angry, worried or fighting. (动荡；不安)",
+        synonyms: ["trouble", "disorder", "riots"],
+        antonyms: ["peace", "calm"]
+      },
+      {
+        id: 6,
+        word: "racial",
+        text: "Racial Harmony Day reminds us that people of all races are friends.",
+        definition: "To do with a person's race. (种族的)",
+        synonyms: ["to do with race", "ethnic"],
+        antonyms: []
+      },
+      {
+        id: 7,
+        word: "equality",
+        text: "Equality means boys and girls get the same chances.",
+        definition: "Being equal: everyone gets the same rights and chances. (平等)",
+        synonyms: ["being equal", "equal rights", "sameness"],
+        antonyms: ["inequality", "unfairness"]
+      },
+      {
+        id: 8,
+        word: "inclusivity",
+        text: "Inclusivity means no one is left out.",
+        definition: "Making sure everyone is included and no one is left out. (包容性)",
+        synonyms: ["including everyone", "welcoming all"],
+        antonyms: ["exclusion", "leaving people out"]
+      }
+    ]
   }
 ];
 
