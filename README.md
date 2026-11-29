@@ -2,6 +2,8 @@
 
 An F1-themed spelling and dictation practice app for children, with a parent dashboard for managing spelling lists and reviewing progress.
 
+Handover notes in Chinese (what is in it, how to add a list, known issues): [HANDOVER.md](HANDOVER.md).
+
 ## Features
 
 - Child-friendly spelling and sentence-dictation practice
