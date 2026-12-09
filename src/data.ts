@@ -1348,6 +1348,21 @@ export const defaultSpellingLists: SpellingList[] = [
   }
 ];
 
+// Word pairs from the same list that could both fit one sentence or one meaning:
+// the quiz never offers one as a wrong choice for the other. Keep in step with EN_AVOID in the
+// science repo's mrt/index.html when lists are added.
+export const confusablePairs: [string, string][] = [
+  ["croaked", "squeaked"], ["quivering", "disappointed"], ["scrawny", "disappointed"], ["scrawny", "quivering"],
+  ["keenly", "warily"], ["boldly", "warily"], ["floating", "bobbing up"], ["concentrating", "panicking"], ["adventure", "success"],
+  ["scary", "unpleasant"], ["shoved", "slid"], ["slid", "wriggled"], ["unusual", "special"], ["vibrant", "special"], ["vibrant", "unusual"],
+  ["alert", "serious"], ["stationery", "equipment"], ["approved", "scheduled"], ["criticise", "reprimand"], ["infringe", "criticise"],
+  ["climate", "environment"], ["landfill", "Semakau Landfill"], ["omnipresent", "indispensable"], ["equality", "inclusivity"],
+  ["communist", "racial"], ["survive", "develop"],
+  // 2026-12-09, for the synonym / opposite questions:
+  ["watching", "peered out"], ["practice", "practise"], ["foster", "practise"], ["omnipresent", "pervasiveness"],
+  ["decomposing", "biodegradable"], ["thanked me profusely", "appreciation"]
+];
+
 export const avatarList = [
   { id: "stuart", name: "Stuart Racer", emoji: "🏎️", bgColor: "bg-red-100" },
   { id: "kevin", name: "Kevin Crew Chief", emoji: "🔧", bgColor: "bg-amber-100" },

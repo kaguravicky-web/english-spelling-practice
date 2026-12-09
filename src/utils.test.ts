@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { computeSentenceDiff, createSpellingHint, createVocabularyHint, normalizeWord } from "./utils.ts";
+import { computeSentenceDiff, createSpellingHint, createVocabularyHint, makeConfusableCheck, normalizeWord, pickDistractors, shuffle } from "./utils.ts";
 import { createPracticeListWithReview, getRecentReviewLists } from "./review.ts";
 import { SpellingList } from "./types.ts";
 
@@ -135,4 +135,34 @@ test("getRecentReviewLists treats a later term as newer than a higher week numbe
     "Term 4 Week 4 - Spelling 13",
     "Term 4 Week 2 - Spelling 12"
   ]);
+});
+
+test("shuffle puts the answer in every position, not only first or last", () => {
+  const seen = new Set<number>();
+  for (let run = 0; run < 400; run++) seen.add(shuffle(["RIGHT", "w1", "w2", "w3"]).indexOf("RIGHT"));
+  assert.deepEqual([...seen].sort(), [0, 1, 2, 3]);
+  assert.deepEqual(shuffle([1, 2, 3, 4]).sort(), [1, 2, 3, 4]);
+});
+
+test("pickDistractors never returns the answer, an excluded word, a repeat or a blank", () => {
+  for (let run = 0; run < 200; run++) {
+    const picked = pickDistractors("begin", ["start", "Begin", "", "finish", "finish", "end", "pause"], ["start"]);
+    assert.equal(picked.length, 3);
+    assert.equal(new Set(picked).size, 3);
+    for (const p of picked) assert.ok(!["begin", "start", ""].includes(p.toLowerCase()));
+  }
+  assert.deepEqual(pickDistractors("a", ["a", "b"]), ["b"]);
+});
+
+test("pickDistractors varies the wrong choices between questions", () => {
+  const pool = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"];
+  const sets = new Set<string>();
+  for (let run = 0; run < 50; run++) sets.add(pickDistractors("x", pool).sort().join(","));
+  assert.ok(sets.size > 5);
+});
+
+test("makeConfusableCheck works both ways and ignores case", () => {
+  const isConfusable = makeConfusableCheck([["croaked", "squeaked"]]);
+  assert.ok(isConfusable("Squeaked", "croaked"));
+  assert.ok(!isConfusable("croaked", "hopped"));
 });

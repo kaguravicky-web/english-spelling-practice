@@ -15,6 +15,49 @@ export interface DiffSegment {
 }
 
 /**
+ * Fisher–Yates shuffle into a new array.
+ * (The quiz used to sort with `() => Math.sin(id) - 0.5`, which never shuffles: the answer was always A or D.)
+ */
+export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
+  const out = items.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/**
+ * Up to `count` wrong choices picked at random from `candidates`: never the answer, nothing in `exclude`
+ * (such as the word itself or its other listed synonyms), no repeats, no empty strings.
+ */
+export function pickDistractors(
+  answer: string,
+  candidates: readonly string[],
+  exclude: readonly string[] = [],
+  count = 3,
+  random: () => number = Math.random,
+): string[] {
+  const key = (text: string) => text.toLowerCase().trim();
+  const banned = new Set([answer, ...exclude].map(key));
+  const picked: string[] = [];
+  for (const candidate of shuffle(candidates, random)) {
+    const k = key(candidate);
+    if (!k || banned.has(k)) continue;
+    banned.add(k);
+    picked.push(candidate);
+    if (picked.length === count) break;
+  }
+  return picked;
+}
+
+/** Two words of a list that could both fit the same sentence or meaning (see confusablePairs in data.ts). */
+export function makeConfusableCheck(pairs: readonly (readonly [string, string])[]) {
+  const set = new Set(pairs.flatMap(([a, b]) => [`${a}|${b}`.toLowerCase(), `${b}|${a}`.toLowerCase()]));
+  return (a: string, b: string) => set.has(`${a}|${b}`.toLowerCase());
+}
+
+/**
  * Give a short spelling nudge without revealing the complete answer.
  */
 export function createSpellingHint(expected: string, typed: string, attempt: number): string {

@@ -18,8 +18,10 @@ import {
   Clock,
   GraduationCap
 } from "lucide-react";
-import { createSpellingHint, createVocabularyHint, speakText } from "../utils";
-import { encouragementPhrases, tryAgainPhrases } from "../data";
+import { createSpellingHint, createVocabularyHint, makeConfusableCheck, pickDistractors, shuffle, speakText } from "../utils";
+import { confusablePairs, encouragementPhrases, tryAgainPhrases } from "../data";
+
+const isConfusable = makeConfusableCheck(confusablePairs);
 
 interface ChildDashboardProps {
   spellingLists: SpellingList[];
@@ -235,60 +237,47 @@ export default function ChildDashboard({
     
     // Select stable question type using index/id
     const chosenType = types[(item.id + currentIndex) % types.length];
-    
+
+    // Wrong choices: other words of this list, picked at random each time (never one in confusablePairs),
+    // and the four options are shuffled, so neither the position nor the usual three give the answer away.
+    const others = list.items.filter(
+      i => i.id !== item.id && i.word.toLowerCase() !== item.word.toLowerCase() && !isConfusable(item.word, i.word)
+    );
+
     if (chosenType === "synonym" && item.synonyms && item.synonyms.length > 0) {
       const correctAns = item.synonyms[0];
-      const otherSyns = list.items
-        .filter(i => i.id !== item.id && i.synonyms && i.synonyms.length > 0)
-        .map(i => i.synonyms![0]);
-      const distractors = otherSyns.slice(0, 3);
-      while (distractors.length < 3) {
-        distractors.push("ordinary life", "different category", "something else");
-      }
-      const options = [correctAns, ...distractors].sort(() => Math.sin(item.id) - 0.5);
-      return {
+      const wrong = pickDistractors(correctAns, others.map(i => i.synonyms?.[0] ?? ""), [...item.synonyms, item.word]);
+      if (wrong.length === 3) return {
         questionText: `Which word or phrase means nearly the SAME as "${item.word}"?`,
         type: "synonym" as const,
-        options,
+        options: shuffle([correctAns, ...wrong]),
         correctAnswer: correctAns
       };
     } else if (chosenType === "antonym" && item.antonyms && item.antonyms.length > 0) {
       const correctAns = item.antonyms[0];
-      const otherAnts = list.items
-        .filter(i => i.id !== item.id && i.antonyms && i.antonyms.length > 0)
-        .map(i => i.antonyms![0]);
-      const distractors = otherAnts.slice(0, 3);
-      while (distractors.length < 3) {
-        distractors.push("normal thing", "common idea", "same pattern");
-      }
-      const options = [correctAns, ...distractors].sort(() => Math.sin(item.id) - 0.5);
-      return {
+      const wrong = pickDistractors(correctAns, others.map(i => i.antonyms?.[0] ?? ""), [...item.antonyms, item.word]);
+      if (wrong.length === 3) return {
         questionText: `Which word or phrase means the OPPOSITE of "${item.word}"?`,
         type: "antonym" as const,
-        options,
-        correctAnswer: correctAns
-      };
-    } else {
-      // Cloze/Fill-in
-      const wordRegex = new RegExp(`\\b${item.word}\\b`, "gi");
-      let clozeText = item.text.replace(wordRegex, "_______");
-      if (!clozeText.includes("_______")) {
-        clozeText = item.text.replace(item.word, "_______");
-      }
-      
-      const correctAns = item.word;
-      const otherWords = list.items
-        .filter(i => i.id !== item.id)
-        .map(i => i.word);
-      const distractors = otherWords.slice(0, 3);
-      const options = [correctAns, ...distractors].sort(() => Math.sin(item.id) - 0.5);
-      return {
-        questionText: `Choose the correct word to fill in the blank:\n\n"${clozeText}"`,
-        type: "fill-in" as const,
-        options,
+        options: shuffle([correctAns, ...wrong]),
         correctAnswer: correctAns
       };
     }
+    // Cloze/Fill-in (also when the list has too few synonyms / opposites for three wrong choices)
+    const wordRegex = new RegExp(`\\b${item.word}\\b`, "gi");
+    let clozeText = item.text.replace(wordRegex, "_______");
+    if (!clozeText.includes("_______")) {
+      clozeText = item.text.replace(item.word, "_______");
+    }
+
+    const correctAns = item.word;
+    const wrong = pickDistractors(correctAns, others.map(i => i.word), [item.word]);
+    return {
+      questionText: `Choose the correct word to fill in the blank:\n\n"${clozeText}"`,
+      type: "fill-in" as const,
+      options: shuffle([correctAns, ...wrong]),
+      correctAnswer: correctAns
+    };
   };
 
   // Submit Answer Validation
@@ -320,7 +309,11 @@ export default function ChildDashboard({
         onRemoveWrongWord(currentItem.word);
       }
     } else {
-      speakText("Let's try that one again.", 0.9, settings.speechVoice);
+      if (practiceMode === "vocabulary" && vocabQuestion && nextAttempts >= 3) {
+        speakText(`The answer is ${vocabQuestion.correctAnswer}.`, 0.9, settings.speechVoice);
+      } else {
+        speakText("Let's try that one again.", 0.9, settings.speechVoice);
+      }
       if (practiceMode === "spelling" && selectedList.id !== "wrong-words-notebook") {
         // Keep track of wrong words for "advanced" difficulty as requested: "在最高难度总是写错词"
         if (spellingDifficulty === "advanced") {
@@ -329,6 +322,9 @@ export default function ChildDashboard({
       }
     }
   };
+
+  // Word-meaning quiz: after three misses the answer is shown and Next appears (it used to be a dead end).
+  const vocabOut = practiceMode === "vocabulary" && hasChecked && !isCorrect && attempts >= 3;
 
   // Next Question or Finish Test Session
   const handleNext = () => {
@@ -1022,7 +1018,7 @@ export default function ChildDashboard({
                           onClick={() => checkAnswer(option)}
                           className={`p-4 rounded-xl text-left border-2 font-extrabold transition-all duration-150 flex items-center gap-3.5 ${
                             hasChecked
-                              ? isCorrect && option === vocabQuestion.correctAnswer
+                              ? (isCorrect || vocabOut) && option === vocabQuestion.correctAnswer
                                 ? "bg-emerald-50 border-emerald-400 text-emerald-800 shadow-3xs"
                                 : isSelected
                                 ? "bg-red-50 border-red-300 text-red-800"
@@ -1034,7 +1030,7 @@ export default function ChildDashboard({
                         >
                           <span className={`w-7 h-7 rounded-lg flex items-center justify-center font-black flex-shrink-0 ${
                             hasChecked
-                              ? isCorrect && option === vocabQuestion.correctAnswer
+                              ? (isCorrect || vocabOut) && option === vocabQuestion.correctAnswer
                                 ? "bg-emerald-100 text-emerald-800"
                                 : isSelected
                                 ? "bg-red-100 text-red-800"
@@ -1046,7 +1042,7 @@ export default function ChildDashboard({
                             {String.fromCharCode(65 + idx)}
                           </span>
                           <span className={`flex-1 font-sans transition-all ${fs('lg')}`}>{option}</span>
-                          {hasChecked && isCorrect && option === vocabQuestion.correctAnswer && (
+                          {hasChecked && (isCorrect || vocabOut) && option === vocabQuestion.correctAnswer && (
                             <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                           )}
                         </button>
@@ -1124,7 +1120,7 @@ export default function ChildDashboard({
                         </button>
                       )}
                       
-                      {(isCorrect || showAnswer) && (
+                      {(isCorrect || showAnswer || vocabOut) && (
                         <button
                           id="child-next-question-btn"
                           type="button"
@@ -1150,17 +1146,19 @@ export default function ChildDashboard({
                   <span className="text-xl leading-none mt-0.5">{isCorrect ? "🎉" : "💡"}</span>
                   <div className="flex-1">
                     <h4 className="font-extrabold text-xs">
-                      {isCorrect ? "Fantastic! " + currentEncouragement : "Not quite! " + currentEncouragement}
+                      {isCorrect ? "Fantastic! " + currentEncouragement : vocabOut ? "Not quite! Here is the answer — remember it for next time." : "Not quite! " + currentEncouragement}
                     </h4>
                     
                     {!isCorrect && (
                       <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900">
                         <p className="text-[10px] font-black uppercase tracking-wide">
-                          {practiceMode === "spelling" && showAnswer ? "Answer" : "Small hint"}
+                          {(practiceMode === "spelling" && showAnswer) || vocabOut ? "Answer" : "Small hint"}
                         </p>
                         <p className={`mt-0.5 font-semibold ${fs('base')}`}>
                           {practiceMode === "spelling" && showAnswer
                             ? selectedList.items[currentIndex].word
+                            : vocabOut && vocabQuestion
+                            ? vocabQuestion.correctAnswer
                             : practiceMode === "spelling"
                             ? createSpellingHint(selectedList.items[currentIndex].word, typedAnswer, attempts)
                             : vocabQuestion
